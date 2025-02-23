@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonard Kiprotich - Home</title>
+  <style>
+    /* Updated CSS with enhancements */
+    :root {
+      --primary-color: #2ecc71;
+      --secondary-color: #27ae60;
+      --dark-color: #2c3e50;
+      --light-color: #ecf0f1;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: var(--light-color);
+      color: var(--dark-color);
+      transition: var(--transition);
+    }
+
+    body.dark-mode {
+      background: var(--dark-color);
+      color: var(--light-color);
+    }
+
+    header {
+      background: var(--dark-color);
+      color: #fff;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+      position: relative;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      transition: var(--transition);
+    }
+
+    nav ul li a:hover {
+      color: var(--primary-color);
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: var(--transition);
+    }
+
+    body.dark-mode .container {
+      background: rgba(0,0,0,0.2);
+    }
+
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .intro img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--primary-color);
+      transition: var(--transition);
+    }
+
+    .intro img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--primary-color);
+    }
+
+    .projects {
+      margin-top: 40px;
+    }
+
+    .projects h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: rgba(249,249,249,0.9);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      opacity: 0;
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .project-card:hover::before {
+      opacity: 0.1;
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--dark-color);
+    }
+
+    .project-card p {
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .project-card a.btn {
+      text-decoration: none;
+      color: #fff;
+      background: var(--primary-color);
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      display: inline-block;
+      font-weight: bold;
+    }
+
+    .project-card a.btn:hover {
+      background: transparent;
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 25px;
+      margin-top: 15px;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    .theme-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--dark-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        text-align: center;
+        display: none;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 10px 0;
+      }
+
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Leonard Kiprotich</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container" id="home">
+    <!-- Introduction -->
+    <div class="intro">
+      <!-- Replace 'profile.jpg' with your actual photo file name -->
+      <img src="leon345.jpg" alt="Leonard's Picture" />
+      <div class="intro-text">
+        <h2>Data Entry &amp; Analytics Professional</h2>
+        <p>
+          Hello! I’m Leonard Kiprotich, a Data Entry and Analytics professional based in Nairobi, Kenya.
+          I have experience in data validation, data analysis, and presenting insights through
+          interactive dashboards. I'm also passionate about networking and cybersecurity.
+        </p>
+        <p>
+          This website showcases my lab projects, where I applied various data analysis and
+          SQL techniques to solve real-world scenarios. Feel free to explore and reach out if
+          you’d like to collaborate or learn more about my work.
+        </p>
+        <a href="#projects" class="btn">View My Projects</a>
+      </div>
+    </div>
+
+    <!-- Projects Section -->
+    <div class="projects" id="projects">
+      <h2>My Projects</h2>
+      <div class="projects-list">
+        <!-- 1) Lab - Ordering and Limiting -->
+        <div class="project-card">
+          <h3>Lab - Ordering and Limiting</h3>
+          <p>Demonstration of SQL ordering and limiting functionality.</p>
+          <a href="Lab - Ordering and Limiting.html" target="_blank" class="btn">View Project</a>
+        </div>
+        <!-- 2) Lab - Successful Movies -->
+        <div class="project-card">
+          <h3>Lab - Successful Movies</h3>
+          <p>Analysis of data on successful movies.</p>
+          <a href="Lab - Successful Movies.html" target="_blank" class="btn">View Project</a>
+        </div>
+        <!-- 3) Lab - Joining Tables -->
+        <div class="project-card">
+          <h3>Lab - Joining Tables</h3>
+          <p>Exploring table joins and relational data operations.</p>
+          <a href="Lab - Joining Tables.html" target="_blank" class="btn">View Project</a>
+        </div>
+        <!-- 4) Lab - Pivoting Grouping -->
+        <div class="project-card">
+          <h3>Lab - Pivoting Grouping</h3>
+          <p>A deep dive into pivoting and grouping data using SQL.</p>
+          <a href="Lab - Pivoting Grouping.html" target="_blank" class="btn">View Project</a>
+        </div>
+        <!-- 5) Lab - Pivot Charts -->
+        <div class="project-card">
+          <h3>Lab - Pivot Charts</h3>
+          <p>Visualizing data with pivot charts.</p>
+          <a href="Lab - Pivot Charts.html" target="_blank" class="btn">View Project</a>
+        </div>
+        <!-- 6) Lab - Ice Cream Shop -->
+        <div class="project-card">
+          <h3>Lab - Ice Cream Shop</h3>
+          <p>A simulation of data operations for an ice cream shop.</p>
+          <a href="Lab - Ice Cream Shop.html" target="_blank" class="btn">View Project</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visualizations Section -->
+<section id="visualizations" class="container" style="margin-top: 30px;">
+    <h2>Visualizations</h2>
+    
+    <!-- Visualization 1: Dashboard 1.pdf -->
+    <div class="visualization" style="margin-bottom: 40px;">
+      <h3>Kentucky Sightings by Month</h3>
+      <embed src="Dashboard 1.pdf" type="application/pdf" width="100%" height="600" style="border: 1px solid #ccc;" />
+      <p style="text-align: center; margin-top: 10px;">
+        <a href="Dashboard 1.pdf" target="_blank" class="btn">Open in New Tab</a>
+      </p>
+    </div>
+    
+    <!-- Visualization 2: Sheet 1.pdf -->
+    <div class="visualization">
+      <h3>Bigfoot Sightings by State</h3>
+      <embed src="Sheet 1.pdf" type="application/pdf" width="100%" height="600" style="border: 1px solid #ccc;" />
+      <p style="text-align: center; margin-top: 10px;">
+        <a href="Sheet 1.pdf" target="_blank" class="btn">Open in New Tab</a>
+      </p>
+    </div>
+  </section>  
+
+    <!-- Certificates Section -->
+<section id="certificates" class="container" style="margin-top: 30px;">
+    <h2>My Certificates</h2>
+    <div class="certificates-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+      
+      <!-- Certificate 1 -->
+      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+        <h3>Introduction to Data Science</h3>
+        <p>Cisco Networking Academy (Feb 23, 2025)</p>
+        <a href="cert1.pdf" target="_blank" class="btn">View Certificate</a>
+      </div>
+      
+      <!-- Certificate 2 -->
+      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+        <h3>Data Analytics Essentials</h3>
+        <p>Cisco Networking Academy (Feb 21, 2025)</p>
+        <a href="cert2.pdf" target="_blank" class="btn">View Certificate</a>
+      </div>
+      
+      <!-- Certificate 3 -->
+      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+        <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+        <p>Cisco Networking Academy (Jan 18, 2025)</p>
+        <a href="CCNA2.pdf" target="_blank" class="btn">View Certificate</a>
+      </div>
+      
+      <!-- Certificate 4 -->
+      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+        <h3>CCNAv7: Introduction to Networks</h3>
+        <p>Cisco Networking Academy (Jan 14, 2025)</p>
+        <a href="CCNA1.pdf" target="_blank" class="btn">View Certificate</a>
+      </div>
+      
+      <!-- Certificate 5 -->
+      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+        <h3>Network Defense</h3>
+        <p>Cisco Networking Academy (Jan 31, 2025)</p>
+        <a href="net1.pdf" target="_blank" class="btn">View Certificate</a>
+      </div>
+      
+      <!-- Certificate 6 -->
+      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+        <h3>English for IT 1</h3>
+        <p>Cisco Networking Academy (Jan 19, 2025)</p>
+        <a href="ENG.pdf" target="_blank" class="btn">View Certificate</a>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+<section id="about" class="container" style="margin-top: 30px;">
+    <h2>About Me</h2>
+    <p>
+      I’m Leonard Kiprotich, a dedicated Software Developer and Network Security Enthusiast based in Nairobi, Kenya.
+      My passion for data analysis, cybersecurity, and innovative software solutions has driven me to continuously improve my skills
+      across Data & Analytics, Networking, Cybersecurity, and Programming.
+    </p>
+    <p>
+      I hold several certifications from Cisco Networking Academy and ISACA – including Introduction to Data Science, Data Analytics Essentials,
+      CCNA: Switching, Routing, and Wireless Essentials, CCNAv7: Introduction to Networks, Network Defense, and English for IT 1.
+      These credentials have equipped me with hands-on experience and practical knowledge to tackle real-world challenges.
+    </p>
+    <p>
+      Over the years, I have worked on projects ranging from developing chatbots using JavaScript and Node.js,
+      to configuring and testing network security measures, and even creating interactive web applications with modern frameworks.
+      I thrive on solving complex problems, learning continuously, and collaborating on projects that drive innovation.
+    </p>
+    <p>
+      Feel free to explore my projects and certifications below, and get in touch if you'd like to collaborate or learn more about my work.
+    </p>
+  </section>  
+  
+    <!-- Contact Section -->
+    <div id="contact" style="margin-top: 30px;">
+      <h2>Contact Me</h2>
+      <p>Email: <a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
+      <p>GitHub: <a href="https://github.com/LEONARD-CCNA" target="_blank">LEONARD-CCNA</a></p>
+      <p>Phone: 0713101993</p>
+    </div>
+  </div>
+
+  <!-- Dark/Light Mode Toggle Button -->
+  <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+
+  <script>
+    // Dark Mode Toggle
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Mobile menu toggle
+    const nav = document.querySelector('nav ul');
+    document.querySelector('nav').addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
