@@ -9,7 +9,9 @@ My personal portfolio website: a single-page site with my data analysis projects
 - **Certificates**: Cisco Networking Academy courses, including CCNA, Network Defense, Introduction to Data Science and Data Analytics Essentials
 - **About** and **Contact**
 
-The site also has a dark/light mode toggle that remembers your choice.
+The site works on a phone, with a menu button, and has a dark/light mode that follows your system until you choose one yourself.
+
+My newer projects are on [leonard-ccna.github.io](https://leonard-ccna.github.io).
 
 ## Tech
 

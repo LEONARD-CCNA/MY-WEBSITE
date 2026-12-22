@@ -4,14 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leonard Kiprotich - Home</title>
+  <meta name="description" content="Data analysis labs, dashboards and certificates by Leonard Kiprotich, Nairobi.">
+  <meta name="theme-color" content="#2c3e50">
+  <script>
+    // Runs before the page is drawn, so a visitor in dark mode doesn't get a flash of white
+    try {
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark-mode', dark);
+    } catch { /* storage can be blocked; the light theme still works */ }
+  </script>
   <style>
     /* Updated CSS with enhancements */
     :root {
-      --primary-color: #2ecc71;
-      --secondary-color: #27ae60;
+      --primary-color: #1c7c45;   /* dark enough for white text to be readable on it */
+      --accent-color: #2ecc71;
       --dark-color: #2c3e50;
-      --light-color: #ecf0f1;
+      --page: #ecf0f1;
+      --panel: #ffffff;
+      --card: #f9f9f9;
+      --line: #dddddd;
+      --text: #2c3e50;
+      --soft-text: #555555;
+      --link: #1c7c45;
       --transition: all 0.3s ease;
+    }
+
+    .dark-mode {
+      color-scheme: dark;
+      --page: #1b2733;
+      --panel: #243342;
+      --card: #2d3f50;
+      --line: #42586c;
+      --text: #ecf0f1;
+      --soft-text: #c3cfd6;
+      --link: #6ee7a0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 150px;   /* the header is fixed, and would cover the heading */
     }
 
     * {
@@ -23,14 +55,17 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       line-height: 1.6;
-      background: var(--light-color);
-      color: var(--dark-color);
-      transition: var(--transition);
+      background: var(--page);
+      color: var(--text);
     }
 
-    body.dark-mode {
-      background: var(--dark-color);
-      color: var(--light-color);
+    main a:not(.btn) {
+      color: var(--link);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-color);
+      outline-offset: 3px;
     }
 
     header {
@@ -65,7 +100,7 @@
     }
 
     nav ul li a:hover {
-      color: var(--primary-color);
+      color: var(--accent-color);
     }
 
     nav ul li a::after {
@@ -75,7 +110,7 @@
       height: 2px;
       bottom: -5px;
       left: 0;
-      background: var(--primary-color);
+      background: var(--accent-color);
       transition: var(--transition);
     }
 
@@ -86,16 +121,12 @@
     .container {
       width: 90%;
       max-width: 1000px;
-      margin: 20px auto;
-      background: rgba(255,255,255,0.9);
+      margin: 30px auto;
+      background: var(--panel);
       padding: 30px;
       border-radius: 10px;
       box-shadow: 0 5px 15px rgba(0,0,0,0.1);
       transition: var(--transition);
-    }
-
-    body.dark-mode .container {
-      background: rgba(0,0,0,0.2);
     }
 
     .intro {
@@ -120,14 +151,26 @@
       box-shadow: 0 0 15px var(--primary-color);
     }
 
-    .projects {
+    .container > h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .container > p + p,
+    .intro-text p + p {
+      margin-top: 1rem;
+    }
+
+    .visualization + .visualization {
       margin-top: 40px;
     }
 
-    .projects h2 {
-      text-align: center;
-      margin-bottom: 20px;
-      font-size: 1.8rem;
+    .visualization embed {
+      display: block;
+      width: 100%;
+      height: 600px;
+      margin-top: 10px;
+      border: 1px solid var(--line);
     }
 
     .projects-list {
@@ -137,14 +180,11 @@
     }
 
     .project-card {
-      background: rgba(249,249,249,0.9);
+      background: var(--card);
       padding: 20px;
       border-radius: 10px;
-      border: 1px solid #ddd;
+      border: 1px solid var(--line);
       transition: var(--transition);
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
     }
 
     .project-card:hover {
@@ -152,50 +192,13 @@
       box-shadow: 0 5px 15px rgba(0,0,0,0.2);
     }
 
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-      opacity: 0;
-      transition: var(--transition);
-      z-index: -1;
-    }
-
-    .project-card:hover::before {
-      opacity: 0.1;
-    }
-
     .project-card h3 {
       margin-bottom: 10px;
       font-size: 1.2rem;
-      color: var(--dark-color);
     }
 
     .project-card p {
-      margin-bottom: 15px;
-      color: #555;
-    }
-
-    .project-card a.btn {
-      text-decoration: none;
-      color: #fff;
-      background: var(--primary-color);
-      padding: 8px 15px;
-      border-radius: 20px;
-      border: 2px solid transparent;
-      transition: var(--transition);
-      display: inline-block;
-      font-weight: bold;
-    }
-
-    .project-card a.btn:hover {
-      background: transparent;
-      color: var(--primary-color);
-      border-color: var(--primary-color);
+      color: var(--soft-text);
     }
 
     .btn {
@@ -212,19 +215,20 @@
 
     .btn:hover {
       background: transparent;
-      color: var(--primary-color);
-      border-color: var(--primary-color);
-      transform: translateY(-3px);
+      color: var(--link);
+      border-color: var(--link);
     }
 
     .theme-toggle {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
+      border: 1px solid #fff;
       background: var(--dark-color);
       color: white;
+      font-size: 1.2rem;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -234,7 +238,25 @@
       transition: var(--transition);
     }
 
+    .menu-button {
+      display: none;
+      margin-top: 0.5rem;
+      padding: 8px 22px;
+      min-height: 44px;
+      border: 1px solid #fff;
+      border-radius: 22px;
+      background: none;
+      color: #fff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     @media (max-width: 768px) {
+      .menu-button {
+        display: inline-block;
+      }
+
       nav ul {
         flex-direction: column;
         text-align: center;
@@ -245,12 +267,28 @@
         display: flex;
       }
 
-      nav ul li {
-        margin: 10px 0;
+      nav ul li a {
+        display: block;
+        padding: 12px;
+      }
+
+      /* Phone browsers don't show PDFs inside a page, so only the button stays */
+      .visualization embed {
+        display: none;
       }
 
       .container {
         padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
       }
     }
   </style>
@@ -259,10 +297,12 @@
   <!-- Header -->
   <header>
     <h1>Leonard Kiprotich</h1>
-    <nav>
-      <ul>
+    <nav aria-label="Main">
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#visualizations">Visualizations</a></li>
         <li><a href="#certificates">Certificates</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -270,8 +310,8 @@
     </nav>
   </header>
 
-  <!-- Main Container -->
-  <div class="container" id="home">
+  <main>
+  <section class="container" id="home">
     <!-- Introduction -->
     <div class="intro">
       <img src="leon345.jpg" alt="Photo of Leonard Kiprotich" />
@@ -287,133 +327,138 @@
           SQL techniques to solve real-world scenarios. Feel free to explore and reach out if
           you’d like to collaborate or learn more about my work.
         </p>
+        <p>
+          My newer work, in IT support, networking and software, is on
+          <a href="https://leonard-ccna.github.io">leonard-ccna.github.io</a>.
+        </p>
         <a href="#projects" class="btn">View My Projects</a>
       </div>
     </div>
+  </section>
 
     <!-- Projects Section -->
-    <div class="projects" id="projects">
+  <section class="container" id="projects">
       <h2>My Projects</h2>
       <div class="projects-list">
         <!-- 1) Lab - Ordering and Limiting -->
         <div class="project-card">
           <h3>Lab - Ordering and Limiting</h3>
           <p>Demonstration of SQL ordering and limiting functionality.</p>
-          <a href="Lab - Ordering and Limiting.html" target="_blank" class="btn">View Project</a>
+          <a href="Lab%20-%20Ordering%20and%20Limiting.html" target="_blank" rel="noopener" class="btn" aria-label="View Project: Lab - Ordering and Limiting">View Project</a>
         </div>
         <!-- 2) Lab - Successful Movies -->
         <div class="project-card">
           <h3>Lab - Successful Movies</h3>
           <p>Analysis of data on successful movies.</p>
-          <a href="Lab - Successful Movies.html" target="_blank" class="btn">View Project</a>
+          <a href="Lab%20-%20Successful%20Movies.html" target="_blank" rel="noopener" class="btn" aria-label="View Project: Lab - Successful Movies">View Project</a>
         </div>
         <!-- 3) Lab - Joining Tables -->
         <div class="project-card">
           <h3>Lab - Joining Tables</h3>
           <p>Exploring table joins and relational data operations.</p>
-          <a href="Lab - Joining Tables.html" target="_blank" class="btn">View Project</a>
+          <a href="Lab%20-%20Joining%20Tables.html" target="_blank" rel="noopener" class="btn" aria-label="View Project: Lab - Joining Tables">View Project</a>
         </div>
         <!-- 4) Lab - Pivoting Grouping -->
         <div class="project-card">
           <h3>Lab - Pivoting Grouping</h3>
           <p>A deep dive into pivoting and grouping data using SQL.</p>
-          <a href="Lab - Pivoting Grouping.html" target="_blank" class="btn">View Project</a>
+          <a href="Lab%20-%20Pivoting%20Grouping.html" target="_blank" rel="noopener" class="btn" aria-label="View Project: Lab - Pivoting Grouping">View Project</a>
         </div>
         <!-- 5) Lab - Pivot Charts -->
         <div class="project-card">
           <h3>Lab - Pivot Charts</h3>
           <p>Visualizing data with pivot charts.</p>
-          <a href="Lab - Pivot Charts.html" target="_blank" class="btn">View Project</a>
+          <a href="Lab%20-%20Pivot%20Charts.html" target="_blank" rel="noopener" class="btn" aria-label="View Project: Lab - Pivot Charts">View Project</a>
         </div>
         <!-- 6) Lab - Ice Cream Shop -->
         <div class="project-card">
           <h3>Lab - Ice Cream Shop</h3>
           <p>A simulation of data operations for an ice cream shop.</p>
-          <a href="Lab - Ice Cream Shop.html" target="_blank" class="btn">View Project</a>
+          <a href="Lab%20-%20Ice%20Cream%20Shop.html" target="_blank" rel="noopener" class="btn" aria-label="View Project: Lab - Ice Cream Shop">View Project</a>
         </div>
       </div>
-    </div>
+  </section>
 
     <!-- Visualizations Section -->
-<section id="visualizations" class="container" style="margin-top: 30px;">
+  <section class="container" id="visualizations">
     <h2>Visualizations</h2>
     
     <!-- Visualization 1: Dashboard 1.pdf -->
-    <div class="visualization" style="margin-bottom: 40px;">
+    <div class="visualization">
       <h3>Kentucky Sightings by Month</h3>
-      <embed src="Dashboard 1.pdf" type="application/pdf" width="100%" height="600" style="border: 1px solid #ccc;" />
-      <p style="text-align: center; margin-top: 10px;">
-        <a href="Dashboard 1.pdf" target="_blank" class="btn">Open in New Tab</a>
+      <embed src="Dashboard 1.pdf" type="application/pdf" title="Dashboard: Kentucky sightings by month" />
+      <p>
+        <a href="Dashboard%201.pdf" target="_blank" rel="noopener" class="btn" aria-label="Open in New Tab: Kentucky Sightings by Month">Open in New Tab</a>
       </p>
     </div>
     
     <!-- Visualization 2: Sheet 1.pdf -->
     <div class="visualization">
       <h3>Bigfoot Sightings by State</h3>
-      <embed src="Sheet 1.pdf" type="application/pdf" width="100%" height="600" style="border: 1px solid #ccc;" />
-      <p style="text-align: center; margin-top: 10px;">
-        <a href="Sheet 1.pdf" target="_blank" class="btn">Open in New Tab</a>
+      <embed src="Sheet 1.pdf" type="application/pdf" title="Map: Bigfoot sightings by state" />
+      <p>
+        <a href="Sheet%201.pdf" target="_blank" rel="noopener" class="btn" aria-label="Open in New Tab: Bigfoot Sightings by State">Open in New Tab</a>
       </p>
     </div>
   </section>  
 
     <!-- Certificates Section -->
-<section id="certificates" class="container" style="margin-top: 30px;">
+  <section class="container" id="certificates">
     <h2>My Certificates</h2>
-    <div class="certificates-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+    <div class="projects-list">
       
       <!-- Certificate 1 -->
-      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+      <div class="project-card">
         <h3>Introduction to Data Science</h3>
         <p>Cisco Networking Academy (Feb 23, 2025)</p>
-        <a href="cert1.pdf" target="_blank" class="btn">View Certificate</a>
+        <a href="cert1.pdf" target="_blank" rel="noopener" class="btn" aria-label="View Certificate: Introduction to Data Science">View Certificate</a>
       </div>
       
       <!-- Certificate 2 -->
-      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+      <div class="project-card">
         <h3>Data Analytics Essentials</h3>
         <p>Cisco Networking Academy (Feb 21, 2025)</p>
-        <a href="cert2.pdf" target="_blank" class="btn">View Certificate</a>
+        <a href="cert2.pdf" target="_blank" rel="noopener" class="btn" aria-label="View Certificate: Data Analytics Essentials">View Certificate</a>
       </div>
       
       <!-- Certificate 3 -->
-      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+      <div class="project-card">
         <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
         <p>Cisco Networking Academy (Jan 18, 2025)</p>
-        <a href="CCNA2.pdf" target="_blank" class="btn">View Certificate</a>
+        <a href="CCNA2.pdf" target="_blank" rel="noopener" class="btn" aria-label="View Certificate: CCNA: Switching, Routing, and Wireless Essentials">View Certificate</a>
       </div>
       
       <!-- Certificate 4 -->
-      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+      <div class="project-card">
         <h3>CCNAv7: Introduction to Networks</h3>
         <p>Cisco Networking Academy (Jan 14, 2025)</p>
-        <a href="CCNA1.pdf" target="_blank" class="btn">View Certificate</a>
+        <a href="CCNA1.pdf" target="_blank" rel="noopener" class="btn" aria-label="View Certificate: CCNAv7: Introduction to Networks">View Certificate</a>
       </div>
       
       <!-- Certificate 5 -->
-      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+      <div class="project-card">
         <h3>Network Defense</h3>
         <p>Cisco Networking Academy (Jan 31, 2025)</p>
-        <a href="net1.pdf" target="_blank" class="btn">View Certificate</a>
+        <a href="net1.pdf" target="_blank" rel="noopener" class="btn" aria-label="View Certificate: Network Defense">View Certificate</a>
       </div>
       
       <!-- Certificate 6 -->
-      <div class="certificate-card" style="background: rgba(249,249,249,0.9); padding: 20px; border-radius: 10px; border: 1px solid #ddd; text-align: center; transition: var(--transition);">
+      <div class="project-card">
         <h3>English for IT 1</h3>
         <p>Cisco Networking Academy (Jan 19, 2025)</p>
-        <a href="ENG.pdf" target="_blank" class="btn">View Certificate</a>
+        <a href="ENG.pdf" target="_blank" rel="noopener" class="btn" aria-label="View Certificate: English for IT 1">View Certificate</a>
       </div>
       
     </div>
   </section>
 
   <!-- About Me Section -->
-<section id="about" class="container" style="margin-top: 30px;">
+  <section class="container" id="about">
     <h2>About Me</h2>
     <p>
       I’m Leonard Kiprotich, a dedicated Software Developer and Network Security Enthusiast based in Nairobi, Kenya.
       My passion for data analysis, cybersecurity, and innovative software solutions has driven me to continuously improve my skills
-      across Data & Analytics, Networking, Cybersecurity, and Programming.
+      across Data &amp; Analytics, Networking, Cybersecurity, and Programming.
     </p>
     <p>
       I hold several certifications from Cisco Networking Academy and ISACA – including Introduction to Data Science, Data Analytics Essentials,
@@ -426,49 +471,39 @@
       I thrive on solving complex problems, learning continuously, and collaborating on projects that drive innovation.
     </p>
     <p>
-      Feel free to explore my projects and certifications below, and get in touch if you'd like to collaborate or learn more about my work.
+      Feel free to explore my projects and certifications above, and get in touch if you'd like to collaborate or learn more about my work.
     </p>
   </section>  
   
     <!-- Contact Section -->
-    <div id="contact" style="margin-top: 30px;">
+  <section class="container" id="contact">
       <h2>Contact Me</h2>
       <p>Email: <a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
-      <p>GitHub: <a href="https://github.com/LEONARD-CCNA" target="_blank">LEONARD-CCNA</a></p>
-      <p>Phone: 0713101993</p>
-    </div>
-  </div>
+      <p>GitHub: <a href="https://github.com/LEONARD-CCNA" target="_blank" rel="noopener">LEONARD-CCNA</a></p>
+      <p>Phone: <a href="tel:+254713101993">0713101993</a></p>
+  </section>
+  </main>
 
   <!-- Dark/Light Mode Toggle Button -->
-  <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+  <button type="button" class="theme-toggle" aria-label="Switch between dark and light mode">🌓</button>
 
   <script>
-    // Dark Mode Toggle
-    function toggleTheme() {
-      document.body.classList.toggle('dark-mode');
-      localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-    }
-
-    // Load saved theme
-    if (localStorage.getItem('theme') === 'dark') {
-      document.body.classList.add('dark-mode');
-    }
-
-    // Smooth scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
-        });
-      });
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark-mode');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* not remembered, still switched */ }
     });
 
-    // Mobile menu toggle
-    const nav = document.querySelector('nav ul');
-    document.querySelector('nav').addEventListener('click', () => {
-      nav.classList.toggle('active');
-    });
+    // Phone menu
+    const menu = document.getElementById('menu');
+    const menuButton = document.querySelector('.menu-button');
+    function setMenu(open) {
+      menu.classList.toggle('active', open);
+      menuButton.setAttribute('aria-expanded', open);
+      menuButton.textContent = open ? 'Close menu' : 'Menu';
+    }
+    menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('active')));
+    menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
   </script>
 </body>
 </html>
